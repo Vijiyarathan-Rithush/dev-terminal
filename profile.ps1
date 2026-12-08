@@ -1,3 +1,14 @@
+# Set console colors without modifying Windows Terminal settings.
+try {
+    $Host.UI.RawUI.BackgroundColor = 'Black'
+    $Host.UI.RawUI.ForegroundColor = 'White'
+    if ($Host.UI.SupportsVirtualTerminal) {
+        $esc = [char]27
+        # OSC 11 sets the default background in compatible terminals.
+        [Console]::Write("$esc]11;#000000$([char]7)")
+    }
+    Clear-Host
+} catch { }
 function global:prompt {
     $location = (Get-Location).Path
     if ($location.StartsWith($HOME + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
