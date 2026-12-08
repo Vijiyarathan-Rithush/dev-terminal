@@ -35,3 +35,7 @@ Use the same PowerShell edition as installation. This removes the profile integr
 ## Status
 
 Initial implementation; not yet tested on Windows.
+
+## Background
+
+The profile requests pure black (#000000) using console colors and OSC 11. If your terminal does not support that sequence or uses a custom palette, set Windows Terminal > Settings > your PowerShell profile > Appearance > Background color to #000000, with opacity 100% and acrylic disabled. The profile does not rewrite Windows Terminal settings.
